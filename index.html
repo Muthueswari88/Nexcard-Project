@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>NEXCART Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>NEXCART</h1>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <button onclick="showCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+</header>
+
+<section class="hero" id="home">
+    <h2>Discover Your Shopping World</h2>
+    <p>Best Products | Best Prices | Best Experience</p>
+    <button onclick="location.href='#products'">Shop Now</button>
+</section>
+
+<section id="products">
+    <h2>Explore Our Products</h2>
+
+    <input type="text" id="search"
+    placeholder="Search products..." onkeyup="displayProducts()">
+
+    <div class="categories">
+        <button onclick="filterCategory('All')">All</button>
+        <button onclick="filterCategory('Electronics')">Electronics</button>
+        <button onclick="filterCategory('Fashion')">Fashion</button>
+        <button onclick="filterCategory('Accessories')">Accessories</button>
+        <button onclick="filterCategory('Home')">Home</button>
+    </div>
+
+    <div class="products" id="productList"></div>
+</section>
+
+<section id="cartSection" class="hidden">
+    <h2>My Shopping Cart</h2>
+    <div id="cartItems"></div>
+    <h3 id="total">Total: ₹0</h3>
+    <button onclick="checkout()">Proceed to Checkout</button>
+    <button onclick="closeCart()">Continue Shopping</button>
+</section>
+
+<section id="checkoutSection" class="hidden">
+    <h2>Checkout</h2>
+
+    <form id="orderForm">
+        <input type="text" id="customerName"
+        placeholder="Your Name" required>
+
+        <input type="tel" id="phone"
+        placeholder="Phone Number" pattern="[0-9]{10}" required>
+
+        <textarea id="address"
+        placeholder="Delivery Address" required></textarea>
+
+        <select id="payment" required>
+            <option value="">Select Payment Method</option>
+            <option>Cash on Delivery</option>
+            <option>UPI (Demo Only)</option>
+            <option>Card (Demo Only)</option>
+        </select>
+
+        <h3 id="checkoutTotal"></h3>
+
+        <button type="submit">Place Order</button>
+    </form>
+</section>
+
+<section id="confirmation" class="hidden">
+    <h2>🎉 Order Placed Successfully!</h2>
+    <p id="orderMessage"></p>
+    <button onclick="location.reload()">Continue Shopping</button>
+</section>
+
+<section id="about">
+    <h2>About NEXCART</h2>
+    <p>Your one-stop destination for quality products.</p>
+    <p>Shop Smart. Shop Easy. Shop NEXCART.</p>
+</section>
+
+<section id="contact">
+    <h2>Contact Us</h2>
+    <p>Email: support@nexcart.com</p>
+    <p>Phone: 9876543210</p>
+</section>
+
+<footer>
+    <h2>NEXCART</h2>
+    <p>© 2026 NEXCART. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
